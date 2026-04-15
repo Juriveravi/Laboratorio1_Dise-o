@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Catálogo de Servicios - María Salomé Cosmetóloga</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #b5478b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p  { margin: 5px 0 0; font-size: 14px; }
+
+        .filtro-panel {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #e0c4d5;
+            margin-bottom: 20px;
+        }
+
+        .filtro-panel label {
+            font-weight: bold;
+            color: #7a2e5e;
+            margin-right: 10px;
+        }
+
+        .filtro-panel input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            width: 300px;
+        }
+
+        .filtro-info {
+            color: #888;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background-color: #b5478b;
+            color: white;
+        }
+
+        thead th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) { background-color: #fdf0f6; }
+        tbody tr:hover { background-color: #f5d5e8; }
+
+        tbody td {
+            padding: 10px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        .precio  { font-weight: bold; color: #2e7d32; }
+        .duracion { color: #555; }
+    </style>
+
+</h:head>
+
+<h:body>
+
+    <div class="header">
+        <h1>💅 María Salomé Cosmetóloga</h1>
+        <p>Sistema Integral de Gestión — Catálogo de Servicios</p>
+    </div>
+
+    <h:form>
+
+        
+            <h:outputLabel value="🔍 Buscar servicio:" for="filtro"/>
+
+           
+            <h:inputText id="filtro"
+                         autocomplete="off"
+                         value="#{servicioManagedBean.filtroNombre}"
+                         >
+
+                <f:ajax event="keyup"
+                        render="tablaServicios contadorInfo"
+                        listener="#{servicioManagedBean.filtroChangeListener}" />
+
+            </h:inputText>
+
+            <div class="filtro-info">
+                <h:outputText id="contadorInfo"
+                    value="Filtrando por: '#{servicioManagedBean.filtroNombre}'"/>
+            </div>
+        
+
+        <h:dataTable id="tablaServicios"
+                     value="#{servicioManagedBean.servicioList}"
+                     var="s">
+
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                <h:outputText value="#{s.id}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Nombre</f:facet>
+                <h:outputText value="#{s.nombre}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Descripción</f:facet>
+                <h:outputText value="#{s.descripcion}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Precio</f:facet>
+                <h:outputText value="#{s.precio}" styleClass="precio">
+                    <f:convertNumber type="currency"
+                                     currencySymbol="$"
+                                     groupingUsed="true"
+                                     minFractionDigits="0"
+                                     maxFractionDigits="0"/>
+                </h:outputText>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Duración</f:facet>
+                <h:outputText value="#{s.duracion} min"
+                              styleClass="duracion"/>
+            </h:column>
+
+        </h:dataTable>
+
+    </h:form>
+
+</h:body>
+</html>
